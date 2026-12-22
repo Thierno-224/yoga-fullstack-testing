@@ -19,6 +19,22 @@ Backend de l'application Yoga App !.
 
 ## Démarrage du back
 
+Pour démarrer le backend, créer d'abord une configuration locale depuis `back/.env.example` :
+
+```bash
+cp .env.example .env
+```
+
+Remplacer les valeurs de mot de passe et de clé JWT par des secrets locaux distincts. Générer la clé JWT avec `openssl rand -hex 64`, puis renseigner `TOKEN_SECRET`. Charger les variables dans le terminal qui lancera Maven :
+
+```bash
+set -a
+. ./.env
+set +a
+```
+
+Ne pas versionner `.env` et ne pas réutiliser les anciennes valeurs publiées. Pour une base MySQL déjà initialisée, les mots de passe configurés doivent correspondre à ceux de cette instance.
+
 Pour démarrer le backend :
 
 1. Démarrer Docker Desktop sur votre poste de travail local.
@@ -73,11 +89,7 @@ Dans Docker Desktop, sélectionner le conteneur `back_mysql`, puis ouvrir l'ongl
 mysql -u user_test -p
 ```
 
-Le mot de passe est :
-
-```text
-test_password
-```
+Utiliser le mot de passe local défini dans `DB_PASSWORD`.
 
 2. Sélectionner la base de données :
 
@@ -265,6 +277,8 @@ Importer la collection Postman disponible dans :
 ```text
 postman/yoga.postman_collection.json
 ```
+
+Après connexion via l'API, renseigner la variable de collection `jwt_token` avec le JWT de la session locale, sans exporter sa valeur. La collection ne contient pas de jeton prérempli.
 
 La documentation Postman se trouve ici :
 

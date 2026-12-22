@@ -27,7 +27,7 @@ flowchart LR
 
 ## Démarrage local
 
-Prérequis : JDK 21, Maven, Docker/Compose, Node.js et npm. Configurer des identifiants de développement locaux, distincts de toute utilisation réelle. Ne pas réutiliser les valeurs présentes dans les anciennes configurations versionnées.
+Prérequis : JDK 21, Maven, Docker/Compose, Node.js et npm. Créer `back/.env` depuis `back/.env.example`, renseigner des identifiants de développement locaux, puis charger les variables comme indiqué dans le README backend. Ne pas réutiliser d’anciennes valeurs versionnées.
 
 Dans un premier terminal, suivre la configuration de la base décrite dans le [README backend](back/README.md), puis démarrer l'API :
 
